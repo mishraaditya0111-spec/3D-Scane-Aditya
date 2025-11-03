@@ -1,80 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aditya’s 3D Scene ✨</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aina World</title>
     <style>
-      body { margin: 0; overflow: hidden; background: radial-gradient(#141e30, #243b55); }
-      canvas { display: block; }
+        body {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        h1 {
+            margin-top: 20%;
+            font-size: 2.5em;
+            color: #00ffe5;
+            text-shadow: 0 0 15px #00ffe5;
+        }
+        p {
+            font-size: 1.2em;
+            color: #ddd;
+        }
     </style>
-  </head>
-  <body>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
-    <script>
-      // Scene, Camera, Renderer
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-      const renderer = new THREE.WebGLRenderer({antialias:true});
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.shadowMap.enabled = true;
-      document.body.appendChild(renderer.domElement);
+</head>
+<body style="background:#000;color:#0ff;text-align:center;margin-top:20%;">
+  <h1>Hello from Aditya 🚀</h1>
+  <p>This means GitHub Pages is working!</p>
+</body>
 
-      // Lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-      scene.add(ambientLight);
-      const pointLight = new THREE.PointLight(0xffffff, 1);
-      pointLight.position.set(5, 5, 5);
-      pointLight.castShadow = true;
-      scene.add(pointLight);
-
-      // Ground
-      const groundGeometry = new THREE.PlaneGeometry(20, 20);
-      const groundMaterial = new THREE.MeshStandardMaterial({color: 0x222222});
-      const ground = new THREE.Mesh(groundGeometry, groundMaterial);
-      ground.rotation.x = -Math.PI / 2;
-      ground.receiveShadow = true;
-      scene.add(ground);
-
-      // Cube
-      const cubeGeometry = new THREE.BoxGeometry();
-      const cubeMaterial = new THREE.MeshStandardMaterial({color: 0x00aaff});
-      const cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
-      cube.position.y = 1;
-      cube.castShadow = true;
-      scene.add(cube);
-
-      // Sphere
-      const sphereGeometry = new THREE.SphereGeometry(0.5, 32, 32);
-      const sphereMaterial = new THREE.MeshStandardMaterial({color: 0xffaa00, metalness: 0.5, roughness: 0.3});
-      const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-      sphere.position.set(2, 1, 0);
-      sphere.castShadow = true;
-      scene.add(sphere);
-
-      // Camera position
-      camera.position.set(4, 3, 6);
-
-      // Controls
-      const controls = new THREE.OrbitControls(camera, renderer.domElement);
-
-      // Animate
-      function animate() {
-        requestAnimationFrame(animate);
-        cube.rotation.x += 0.01;
-        cube.rotation.y += 0.01;
-        sphere.position.y = 1 + Math.sin(Date.now() * 0.002);
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      // Handle resize
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-    </script>
-  </body>
 </html>
